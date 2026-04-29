@@ -1,0 +1,4 @@
+{
+    "private": true,
+    "description": "Frontend handled in separate project. This repository is API-only."
+}

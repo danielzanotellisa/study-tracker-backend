@@ -1,0 +1,496 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Study Tracker API",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api",
+            "description": "Study Tracker API server"
+        }
+    ],
+    "paths": {
+        "/auth/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "operationId": "2f49ed5c6b3363319820e437706f74ad",
+                "responses": {
+                    "201": {
+                        "description": "Registered"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "operationId": "04d3c52b5af19b185a6825f4807d8e5a",
+                "responses": {
+                    "200": {
+                        "description": "Login"
+                    }
+                }
+            }
+        },
+        "/auth/refresh": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "operationId": "f3137f5fcb69c5959badc36c2059e928",
+                "responses": {
+                    "200": {
+                        "description": "Refreshed"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "operationId": "7743992dd20fd2837c390f886fe307cf",
+                "responses": {
+                    "200": {
+                        "description": "Logged out"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/subjects": {
+            "get": {
+                "tags": [
+                    "Subjects"
+                ],
+                "operationId": "0aaba9a114991819d33fd2dd3dd5215f",
+                "responses": {
+                    "200": {
+                        "description": "List subjects"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Subjects"
+                ],
+                "operationId": "89728ca767d2822d9bb8c6514e4c0da4",
+                "responses": {
+                    "201": {
+                        "description": "Create subject"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/subjects/{subject}": {
+            "get": {
+                "tags": [
+                    "Subjects"
+                ],
+                "operationId": "de78b55171e08c0bc199dec62170c320",
+                "parameters": [
+                    {
+                        "name": "subject",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Show subject"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Subjects"
+                ],
+                "operationId": "35b3f1439f4b67bd146621d0afe9afdd",
+                "parameters": [
+                    {
+                        "name": "subject",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Update subject"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Subjects"
+                ],
+                "operationId": "8c271b644c2c44f651da00b17423574d",
+                "parameters": [
+                    {
+                        "name": "subject",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Delete subject"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/study-sessions": {
+            "get": {
+                "tags": [
+                    "Study Sessions"
+                ],
+                "operationId": "f248938fe5ead8b25f50e57131156074",
+                "responses": {
+                    "200": {
+                        "description": "List study sessions"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Study Sessions"
+                ],
+                "operationId": "4c5c23459e0fb66a22f13eedd80589c2",
+                "responses": {
+                    "201": {
+                        "description": "Create study session"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/study-sessions/{study_session}": {
+            "get": {
+                "tags": [
+                    "Study Sessions"
+                ],
+                "operationId": "56ffd331f29e83599bf79645d3ad58a9",
+                "parameters": [
+                    {
+                        "name": "study_session",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Show study session"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Study Sessions"
+                ],
+                "operationId": "1fe1be953502414fd7641d38e39dfbb8",
+                "parameters": [
+                    {
+                        "name": "study_session",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Update study session"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Study Sessions"
+                ],
+                "operationId": "0423bee0d78b019ed82f7d1705c879f7",
+                "parameters": [
+                    {
+                        "name": "study_session",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Delete study session"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/goals": {
+            "get": {
+                "tags": [
+                    "Goals"
+                ],
+                "operationId": "92016213e73ae7b1624b9cbc9d58d7c6",
+                "responses": {
+                    "200": {
+                        "description": "List goals"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Goals"
+                ],
+                "operationId": "5e7efb4ba9bcfa3bbd60160a08255449",
+                "responses": {
+                    "201": {
+                        "description": "Create goal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/goals/{goal}": {
+            "get": {
+                "tags": [
+                    "Goals"
+                ],
+                "operationId": "66ab1beb44810ccee0d6ddeb8aa33d4b",
+                "parameters": [
+                    {
+                        "name": "goal",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Show goal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Goals"
+                ],
+                "operationId": "8dec7301cd46517df80c9bfbda1c7185",
+                "parameters": [
+                    {
+                        "name": "goal",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Update goal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Goals"
+                ],
+                "operationId": "2b52839873034e3b9fd5899c6ccd3323",
+                "parameters": [
+                    {
+                        "name": "goal",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Delete goal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/stats": {
+            "get": {
+                "tags": [
+                    "Stats"
+                ],
+                "operationId": "9ec2d14140d738eb59d865b867ef058d",
+                "responses": {
+                    "200": {
+                        "description": "Global stats"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/stats/subject/{id}": {
+            "get": {
+                "tags": [
+                    "Stats"
+                ],
+                "operationId": "1cba2ee45c61b8d3e6ee7fbadb8bb91c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Subject stats"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Auth"
+        },
+        {
+            "name": "Subjects",
+            "description": "Subjects"
+        },
+        {
+            "name": "Study Sessions",
+            "description": "Study Sessions"
+        },
+        {
+            "name": "Goals",
+            "description": "Goals"
+        },
+        {
+            "name": "Stats",
+            "description": "Stats"
+        }
+    ]
+}

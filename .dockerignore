@@ -1,0 +1,38 @@
+vendor/
+node_modules/
+.git/
+temp-laravel/
+.gitignore
+
+# Env files — never bake secrets into images (V19)
+.env
+.env.*
+!.env.example
+
+# Runtime logs and caches — ephemeral, not part of image
+storage/logs/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+bootstrap/cache/
+*.log
+
+# Dev tooling — not needed in prod image
+.idea/
+.vscode/
+*.DS_Store
+
+# Tests — excluded from prod image
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Docker/infra files — already in the build context root, exclude from COPY . .
+docker-compose*.yml
+Makefile
+
+# Docs
+SPEC.md
+README.md
+AGENTS.md
+CLAUDE.md

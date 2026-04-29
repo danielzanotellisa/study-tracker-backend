@@ -1,0 +1,65 @@
+services:
+
+  # ── PHP-FPM application ───────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: dev
+    container_name: study_tracker_app
+    restart: unless-stopped
+    volumes:
+      - .:/var/www/html          # bind mount — code editable on host
+    env_file:
+      - path: .env
+        required: false          # copy .env.example → .env before first run
+    networks:
+      - internal
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # ── nginx web server ──────────────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: study_tracker_nginx
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"   # only nginx is exposed; php-fpm is internal
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - internal
+    depends_on:
+      - app
+
+  # ── MySQL database ────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: study_tracker_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${DB_DATABASE:-study_tracker}
+      MYSQL_USER: ${DB_USERNAME:-study_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+    volumes:
+      - db_data:/var/lib/mysql   # named volume — persists across docker compose down
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost",
+             "-u", "root", "--password=${DB_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  db_data:    # MySQL data — named volume, never a bind mount (V21)
